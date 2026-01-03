@@ -828,7 +828,8 @@ class Game {
         if (this.state !== 'PLAYING') return;
 
         const safeDt = Math.min(dt, 100);
-        const timeScale = safeDt / (1000 / 60);
+        // Cap timeScale to max 2.0 to prevent screen "jumping" during lag spikes
+        const timeScale = Math.min(safeDt / (1000 / 60), 2.0);
 
         if (this.speed < CONFIG.MAX_SPEED) {
             this.speed += CONFIG.SPEED_INC * timeScale;
